@@ -1,0 +1,34 @@
+[package]
+name = "satz-plugin-kroki"
+version = "0.1.0"
+edition = "2024"
+description = "Kroki diagrams for Satz, from a server you choose."
+repository = "https://github.com/satz-rs/satz-plugin-kroki"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }
+satz-wit = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+satz-wit = { version = "0.2", default-features = false, features = ["build"] }
+
+[dev-dependencies]
+rstest = { version = "0.29.1", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+
+[lints.clippy]
+unwrap_used = "deny"
